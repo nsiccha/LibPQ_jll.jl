@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/LibPQ_jll.jl",
+    "ref": "dogfood",
+    "sha": "ea389133fcfa82c618ddd986e9c72d5c693a7d03"
+  },
+  "upstream": {
+    "repo": "JuliaBinaryWrappers/LibPQ_jll.jl",
+    "ref": "main",
+    "sha": "54472efed8a04b46f155d8931cd6a7f47248cd09"
+  },
+  "problems": [
+    {
+      "id": "native",
+      "title": "Use libpq with ICU 79",
+      "summary": "The registered 16.16.0 build still requires ICU 76. The fork links the PostgreSQL client against ICU 79. The fork supplies 16.14.1+0 for Linux x86_64 only. General lists 16.16.0+0.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "5cd7b22b0524b862d722b059ccad8831afc1e2cb"
+        ],
+        "commits": []
+      },
+      "depends_on": [
+        "nsiccha/Yggdrasil#libpq"
+      ],
+      "requires": [],
+      "validation": [
+        {
+          "base": "5cd7b22b0524b862d722b059ccad8831afc1e2cb",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load LibPQ_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "LibPQ_jll 16.14.1+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
