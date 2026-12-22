@@ -1,9 +1,9 @@
 [[LibPQ]]
 arch = "x86_64"
-git-tree-sha1 = "62c2efc34da055fb45b2823697873a4360ab97b9"
+git-tree-sha1 = "39d0be7ef817f3e9f7bfa734d83986e8a10da5ff"
 libc = "glibc"
 os = "linux"
 
     [[LibPQ.download]]
-    sha256 = "f2438a388d082afb6dca3430272b95fc269b562965e6458d31a58bd5f7c29e2a"
-    url = "https://github.com/nsiccha/LibPQ_jll.jl/releases/download/dogfood-LibPQ-v16.14.1/LibPQ.v16.14.1.x86_64-linux-gnu.tar.gz"
+    sha256 = "bdd7f8d52347674a13dbc68aa3917db9c16c1c3282a6943767f36af5d4154410"
+    url = "https://github.com/nsiccha/LibPQ_jll.jl/releases/download/dogfood-LibPQ-v16.16.1/LibPQ.v16.16.1.x86_64-linux-gnu.tar.gz"
