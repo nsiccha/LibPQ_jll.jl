@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-12T21:39:34Z",
+  "prepared_at": "2026-12-26T19:19:45Z",
   "line": {
     "repo": "nsiccha/LibPQ_jll.jl",
     "ref": "dogfood",
-    "sha": "ea389133fcfa82c618ddd986e9c72d5c693a7d03"
+    "sha": "3552dd7ab9ac2a10eea704450187f7db3f4ab776"
   },
   "upstream": {
     "repo": "JuliaBinaryWrappers/LibPQ_jll.jl",
@@ -14,16 +14,18 @@
   "problems": [
     {
       "id": "native",
-      "title": "Use libpq with ICU 79",
-      "summary": "The registered 16.16.0 build still requires ICU 76. The fork links the PostgreSQL client against ICU 79. The fork supplies 16.14.1+0 for Linux x86_64 only. General lists 16.16.0+0.",
+      "title": "Use PostgreSQL 16.16 with ICU 79",
+      "summary": "The registered build still requires ICU 76. This build links the PostgreSQL 16.16 client against ICU 79. The fork supplies 16.16.1+0 for Linux x86_64.",
       "role": "fix",
       "upstream_refs": [],
       "draft": null,
       "fix": {
         "originals": [
-          "5cd7b22b0524b862d722b059ccad8831afc1e2cb"
+          "5cd7b22b0524b862d722b059ccad8831afc1e2cb",
+          "3552dd7ab9ac2a10eea704450187f7db3f4ab776"
         ],
-        "commits": []
+        "commits": [],
+        "why_together": "The latest generated files replace the previous build. Use the wrapper and its artifact list together."
       },
       "depends_on": [
         "nsiccha/Yggdrasil#libpq"
@@ -40,6 +42,16 @@
           "result": "passed",
           "detail": "LibPQ_jll 16.14.1+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
           "julia": "1.10.12"
+        },
+        {
+          "base": "3552dd7ab9ac2a10eea704450187f7db3f4ab776",
+          "tests": [
+            "Download the listed artifacts and compare digests",
+            "Inspect the libraries in each archive"
+          ],
+          "result": "passed",
+          "detail": "The published archives matched the wrapper SHA-256 values for Linux x86_64.",
+          "evidence": "https://github.com/nsiccha/LibPQ_jll.jl/releases/tag/dogfood-LibPQ-v16.16.1"
         }
       ]
     }
